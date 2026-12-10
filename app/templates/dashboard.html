@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %} this is my homepage{% endblock %}
+{% block content %}
+<a href="{{url_for('user.logout')}}">logout</a>
+    <h2>Welcome Home</h2>
+    <p>This is the home page content.</p>
+    {{listuser}}
+
+    {{count}}
+
+    {% for i in listuser%}
+    <div>
+        {{i}}
+    </div>
+    {% endfor%}
+    
+{% endblock %}

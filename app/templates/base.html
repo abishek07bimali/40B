@@ -10,12 +10,21 @@
 <body>
     <header>
         <nav>
-            <a href="/">Homes</a> |
-            <a href="/about">About</a> |
-            <a href="/contact">Contact</a>
+            <a href="{{ url_for('user.dashboard')}}">Homes</a> |
+            <a href="/login">login</a> |
         </nav>
     </header>
     <main>
+        <div class="container">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+            {% endif %}
+            {% endwith %}
+
+        </div>
         {% block content %}
 
         {% endblock %}

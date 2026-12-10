@@ -12,6 +12,9 @@ class UserRoutes:
         """
         Connect URLs to controller methods.
         """
-        self.bp.route("/createusers")(self.controller.createUser)
-        self.bp.route("/login")(self.controller.loginUser)
+        self.bp.route("/")(self.controller.home)
+        self.bp.route("/login",methods=["GET", "POST"])(self.controller.login)
+        
+        self.bp.route("/dashboard")(self.controller.dashboard)
+        self.bp.route("/logout")(self.controller.logout)
         return self.bp
