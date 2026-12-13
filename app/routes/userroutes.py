@@ -17,4 +17,6 @@ class UserRoutes:
         
         self.bp.route("/dashboard")(self.controller.dashboard)
         self.bp.route("/logout")(self.controller.logout)
+        self.bp.route("/profile", methods=["GET", "POST"])(self.controller.profile)
+
         return self.bp

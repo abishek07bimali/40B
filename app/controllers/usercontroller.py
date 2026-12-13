@@ -75,3 +75,55 @@ class UserController(BaseController):
     def logout(self):
         session.clear()
         return redirect(url_for("user.login"))
+
+      # ── Profile ─────────────────────────────────────────────
+
+    def profile(self):
+        if not self.is_logged_in():
+            return redirect(url_for("user.login"))
+        user_id = self.get_current_user_id()
+
+        if request.method == "POST":
+            name, email = self.get_form_data("name", "email")
+            current_password = request.form.get("current_password", "")
+            new_password = request.form.get("new_password", "")
+
+            if not name or not email:
+                flash("Name and email are required.", "danger")
+                user_data = self.user_model.find_by_id(user_id)
+                return render_template("profile.html", user=user_data)
+
+            # Check if email is taken by another user
+            user_obj = User(name=name, email=email)
+            if user_obj.email_exists(exclude_id=user_id):
+                flash("Email already taken by another user.", "danger")
+                user_data = self.user_model.find_by_id(user_id)
+                return render_template("profile.html", user=user_data)
+
+            # Handle password change
+            update_password = False
+            if new_password:
+                if len(new_password) < 6:
+                    flash("New password must be at least 6 characters.", "danger")
+                    user_data = self.user_model.find_by_id(user_id)
+                    return render_template("profile.html", user=user_data)
+
+                # Verify current password
+                stored_data = self.user_model.find_by_id(user_id)
+                stored_user = User.from_db(stored_data)
+                if not stored_user.check_password(current_password):
+                    flash("Current password is incorrect.", "danger")
+                    user_data = self.user_model.find_by_id(user_id)
+                    return render_template("profile.html", user=user_data)
+
+                user_obj.set_password(new_password)
+                update_password = True
+
+            user_obj.update_profile(user_id, update_password=update_password)
+            session["user_name"] = name
+            return self.flash_and_redirect(
+                "Profile updated successfully!", "success", "user.profile"
+            )
+
+        user_data = self.user_model.find_by_id(user_id)
+        return render_template("profile.html", user=user_data)
