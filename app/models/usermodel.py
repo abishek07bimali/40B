@@ -71,6 +71,15 @@ class User(BaseModel):
             )
         db.close()
 
+    def update_password(self, user_id):
+        """Save only the (already hashed) password for a user."""
+        db = Database()
+        db.execute(
+            "UPDATE users SET password=%s WHERE id=%s",
+            (self.__password, user_id),
+        )
+        db.close()
+
     def email_exists(self, exclude_id=None):
         """Check if this email is already used. exclude_id skips one user."""
         db = Database()

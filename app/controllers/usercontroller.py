@@ -11,6 +11,8 @@
 from flask import render_template, redirect, url_for, request,session,flash
 from app.controllers.basecontroller import BaseController
 from app.models.usermodel import User
+from app.controllers.services.mailservice import MailService
+from app.controllers.services.tokenservice import TokenService
 class UserController(BaseController):
     """
     Handles authentication: login, register, logout, dashboard, profile.
@@ -81,6 +83,7 @@ class UserController(BaseController):
     def profile(self):
         if not self.is_logged_in():
             return redirect(url_for("user.login"))
+            
         user_id = self.get_current_user_id()
 
         if request.method == "POST":
@@ -127,3 +130,69 @@ class UserController(BaseController):
 
         user_data = self.user_model.find_by_id(user_id)
         return render_template("profile.html", user=user_data)
+
+    # ── Forgot Password ─────────────────────────────────────
+
+    def forgot_password(self):
+        if self.is_logged_in():
+            return redirect(url_for("user.dashboard"))
+
+        if request.method == "POST":
+            (email,) = self.get_form_data("email")
+
+            if not email:
+                flash("Please enter your email.", "danger")
+                return render_template("forgot_password.html")
+
+            user_data = self.user_model.find_by("email", email)
+
+            if user_data:
+                token = TokenService.generate_reset_token(user_data)
+                reset_url = url_for("user.reset_password", token=token, _external=True)
+                sent = MailService.send_reset_email(
+                    user_data["email"], reset_url, name=user_data["name"]
+                )
+                if not sent:
+                    flash("Could not send email right now. Please try again later.", "danger")
+                    return render_template("forgot_password.html")
+
+            # Same message whether the email exists or not,
+            # so nobody can use this page to discover registered emails.
+            return self.flash_and_redirect(
+                "If that email is registered, a reset link has been sent. Check your inbox.",
+                "info",
+                "user.login",
+            )
+
+        return render_template("forgot_password.html")
+
+    # ── Reset Password (link from email) ────────────────────
+
+    def reset_password(self, token):
+        user_data = TokenService.verify_reset_token(token, self.user_model)
+        if not user_data:
+            return self.flash_and_redirect(
+                "Reset link is invalid or has expired.", "danger", "user.forgot_password"
+            )
+
+        if request.method == "POST":
+            password = request.form.get("password", "")
+            confirm = request.form.get("confirm_password", "")
+
+            if len(password) < 6:
+                flash("Password must be at least 6 characters.", "danger")
+                return render_template("reset_password.html", token=token)
+
+            if password != confirm:
+                flash("Passwords do not match.", "danger")
+                return render_template("reset_password.html", token=token)
+
+            user = User()
+            user.set_password(password)
+            user.update_password(user_data["id"])
+
+            return self.flash_and_redirect(
+                "Password reset successful! Please login.", "success", "user.login"
+            )
+
+        return render_template("reset_password.html", token=token)
