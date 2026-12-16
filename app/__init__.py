@@ -28,4 +28,9 @@ def create_app():
     user_routes = UserRoutes()
     app.register_blueprint(user_routes.registerBlueprint())
 
+    # Register route blueprints using OOP route classes
+    from app.routes.adminroutes import AdminRoutes
+    user_routes = AdminRoutes()
+    app.register_blueprint(user_routes.registerBlueprint())
+
     return app

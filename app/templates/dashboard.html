@@ -1,18 +1,51 @@
+
 {% extends "base.html" %}
 
-{% block title %} this is my homepage{% endblock %}
+{% block title %}
+    User Management
+{% endblock %}
+
 {% block content %}
-<a href="{{url_for('user.logout')}}">logout</a>
-    <h2>Welcome Home</h2>
-    <p>This is the home page content.</p>
-    {{listuser}}
 
-    {{count}}
+<h2>Welcome Home</h2>
 
-    {% for i in listuser%}
-    <div>
-        {{i}}
-    </div>
-    {% endfor%}
-    
+<a href="{{ url_for('user.logout') }}">Logout</a>
+
+<p>Total Users: {{ count }}</p>
+
+<h3>User List</h3>
+
+<table border="1" cellpadding="10" cellspacing="0" width="100%">
+
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for user in listuser %}
+        <tr>
+            <td>{{ user.id }}</td>
+            <td>{{ user.name }}</td>
+            <td>{{ user.email }}</td>
+
+            <td>
+               <a href=""> edit</a>
+               <a href="">delete</a>
+            </td>
+        </tr>
+
+        {% else %}
+        <tr>
+            <td colspan="3">No users found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+
+</table>
+
 {% endblock %}

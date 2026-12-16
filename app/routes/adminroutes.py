@@ -1,0 +1,18 @@
+from flask import Blueprint
+from app.controllers.admincontroller import AdminController
+from app.auth import admin_required
+
+class AdminRoutes:
+    def __init__(self):
+        """Create the blueprint and controller objects."""
+        self.bp = Blueprint("admin", __name__)
+        self.controller = AdminController()
+
+    
+    def registerBlueprint(self):
+        """
+        Connect URLs to controller methods.
+        """
+        self.bp.route("/dashboards")(admin_required(self.controller.dashboard))
+
+        return self.bp

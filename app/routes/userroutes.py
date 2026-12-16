@@ -16,7 +16,7 @@ class UserRoutes:
         self.bp.route("/")(self.controller.home)
         self.bp.route("/login",methods=["GET", "POST"])(self.controller.login)
         
-        self.bp.route("/dashboard")(admin_required(self.controller.dashboard))
+        self.bp.route("/dashboard")(login_required(self.controller.dashboard))
         self.bp.route("/logout")(self.controller.logout)
         self.bp.route("/forgot-password", methods=["GET", "POST"])(self.controller.forgot_password)
         self.bp.route("/reset-password/<token>", methods=["GET", "POST"])(self.controller.reset_password)

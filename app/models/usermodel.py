@@ -120,7 +120,7 @@ class User(BaseModel):
         """Get all records from the table, ordered by a column."""
         db = Database()
         results = db.fetch_all(
-            f"SELECT name,email FROM {self.table} ORDER BY {order_by}"
+            f"SELECT id,name,email FROM {self.table} ORDER BY {order_by}"
         )
         db.close()
         return results
