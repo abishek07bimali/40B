@@ -14,5 +14,6 @@ class AdminRoutes:
         Connect URLs to controller methods.
         """
         self.bp.route("/dashboards")(admin_required(self.controller.dashboard))
+        self.bp.route("/users/edit/<int:userid>", methods=["GET", "POST"])(admin_required(self.controller.edit_user))  # NEW
 
         return self.bp

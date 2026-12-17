@@ -4,7 +4,7 @@ load_dotenv()
 SECRET_KEY = os.getenv("SECRET_KEY", "change-this-to-a-random-secret-key")
 
 # MySQL Database Settings
-MYSQL_HOST = os.getenv("MYSQL_HOST", "localhost")
+MYSQL_HOST = os.getenv("MYSQL_HOST")
 MYSQL_USER = os.getenv("MYSQL_USER", "root")
 MYSQL_PASSWORD = os.getenv("MYSQL_PASSWORD", "root")
 MYSQL_DATABASE = os.getenv("MYSQL_DATABASE", "student40B")

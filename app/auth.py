@@ -18,7 +18,7 @@ def admin_required(f):
     def decorated(*args, **kwargs):
         if "user_id" not in session:
             flash("Please login first.", "warning")
-            return redirect(url_for("user.login9815"
+            return redirect(url_for("user.login"
             ""))
         if session.get("role") != "admin":
             flash("Admin access required.", "danger")

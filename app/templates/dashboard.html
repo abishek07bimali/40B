@@ -22,20 +22,23 @@
             <th>ID</th>
             <th>Username</th>
             <th>Email</th>
+            <th>role</th>
             <th>Actions</th>
         </tr>
     </thead>
 
     <tbody>
-        {% for user in listuser %}
+        {% for i in listuser %}
         <tr>
-            <td>{{ user.id }}</td>
-            <td>{{ user.name }}</td>
-            <td>{{ user.email }}</td>
+            <td>{{ i.id }}</td>
+            <td>{{ i.name }}</td>
+            <td>{{ i.email }}</td>
+            <td>{{ i.role }}</td>
 
             <td>
-               <a href=""> edit</a>
-               <a href="">delete</a>
+                <a href="{{ url_for('admin.edit_user', userid=i.id) }}" >Edit</a> 
+              <a href="">delete</a>
+              <a href="">view</a>
             </td>
         </tr>
 
