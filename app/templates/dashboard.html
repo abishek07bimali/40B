@@ -1,8 +1,7 @@
-
 {% extends "base.html" %}
 
 {% block title %}
-    User Management
+User Management
 {% endblock %}
 
 {% block content %}
@@ -36,9 +35,10 @@
             <td>{{ i.role }}</td>
 
             <td>
-                <a href="{{ url_for('admin.edit_user', userid=i.id) }}" >Edit</a> 
-              <a href="">delete</a>
-              <a href="">view</a>
+                <a href="{{ url_for('admin.edit_user', userid=i.id) }}">Edit</a>
+                <form action="{{url_for('')}}" method="POST">
+                    <a href="">delete</a>
+                </form>
             </td>
         </tr>
 

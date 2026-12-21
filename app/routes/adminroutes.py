@@ -15,5 +15,6 @@ class AdminRoutes:
         """
         self.bp.route("/dashboards")(admin_required(self.controller.dashboard))
         self.bp.route("/users/edit/<int:userid>", methods=["GET", "POST"])(admin_required(self.controller.edit_user))  # NEW
+        # self.bp.route("/users/edit/<int:userid>", methods=["GET", "POST"])(admin_required(self.controller.edit_user))  # NEW
 
-        return self.bp
+        return self.bp  

@@ -8,7 +8,6 @@ def login_required(f):
         if "user_id" not in session:
             flash("Please login first.", "warning")
             return redirect(url_for("user.login"))
-            
         return f(*args, **kwargs)
     return decorated
 
